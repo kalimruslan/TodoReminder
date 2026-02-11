@@ -2,6 +2,7 @@ package com.example.todoreminder.data.repository
 
 import com.example.todoreminder.data.local.dao.TaskDao
 import com.example.todoreminder.data.local.entity.TaskCategoryCrossRef
+import com.example.todoreminder.data.local.relation.TaskWithCategories
 import com.example.todoreminder.model.Task
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -12,12 +13,20 @@ class TaskRepositoryImpl @Inject constructor(
 ) : TaskRepository {
 
     override fun getAllTasksWithCategories(): Flow<List<Task>> =
-        taskDao.getAllTasksWithCategories().map { list ->
-            list.map { it.toDomain() }
+        taskDao.getAllTasks().map { taskEntities ->
+            taskEntities.map { entity ->
+                val categories = taskDao.getCategoriesForTask(entity.id)
+                TaskWithCategories(task = entity, categories = categories).toDomain()
+            }
         }
 
     override fun getTaskById(taskId: Long): Flow<Task?> =
-        taskDao.getTaskWithCategoriesById(taskId).map { it?.toDomain() }
+        taskDao.getTaskFlowById(taskId).map { entity ->
+            entity?.let {
+                val categories = taskDao.getCategoriesForTask(it.id)
+                TaskWithCategories(task = it, categories = categories).toDomain()
+            }
+        }
 
     override suspend fun insertTask(task: Task, categoryIds: List<Long>): Long {
         val taskId = taskDao.insertTask(task.toEntity())

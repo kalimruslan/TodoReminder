@@ -17,7 +17,7 @@ import com.example.todoreminder.data.local.entity.TaskEntity
         TaskCategoryCrossRef::class
     ],
     version = 1,
-    exportSchema = true
+    exportSchema = false
 )
 @TypeConverters(Converters::class)
 abstract class TodoReminderDatabase : RoomDatabase() {

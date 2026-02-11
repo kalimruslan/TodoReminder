@@ -43,9 +43,6 @@ android {
         compose = true
     }
 
-    room {
-        schemaDirectory("$projectDir/schemas")
-    }
 }
 
 dependencies {

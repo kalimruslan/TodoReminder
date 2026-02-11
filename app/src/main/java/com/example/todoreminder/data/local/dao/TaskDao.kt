@@ -5,11 +5,10 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Transaction
 import androidx.room.Update
+import com.example.todoreminder.data.local.entity.CategoryEntity
 import com.example.todoreminder.data.local.entity.TaskCategoryCrossRef
 import com.example.todoreminder.data.local.entity.TaskEntity
-import com.example.todoreminder.data.local.relation.TaskWithCategories
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -27,13 +26,18 @@ interface TaskDao {
     @Query("DELETE FROM tasks WHERE id = :taskId")
     suspend fun deleteTaskById(taskId: Long)
 
-    @Transaction
     @Query("SELECT * FROM tasks ORDER BY createdAt DESC")
-    fun getAllTasksWithCategories(): Flow<List<TaskWithCategories>>
+    fun getAllTasks(): Flow<List<TaskEntity>>
 
-    @Transaction
     @Query("SELECT * FROM tasks WHERE id = :taskId")
-    fun getTaskWithCategoriesById(taskId: Long): Flow<TaskWithCategories?>
+    fun getTaskFlowById(taskId: Long): Flow<TaskEntity?>
+
+    @Query("""
+        SELECT c.* FROM categories c
+        INNER JOIN task_category_cross_ref tcr ON c.id = tcr.categoryId
+        WHERE tcr.taskId = :taskId
+    """)
+    suspend fun getCategoriesForTask(taskId: Long): List<CategoryEntity>
 
     @Query("UPDATE tasks SET isCompleted = :isCompleted WHERE id = :taskId")
     suspend fun setTaskCompleted(taskId: Long, isCompleted: Boolean)
