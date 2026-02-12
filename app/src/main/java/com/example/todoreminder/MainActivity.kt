@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
 import androidx.navigation.compose.rememberNavController
 import com.example.todoreminder.ui.navigation.TodoNavHost
-import com.example.todoreminder.ui.theme.TodoReminderTheme
+import com.example.todoreminder.core.ui.theme.TodoReminderTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

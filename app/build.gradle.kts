@@ -46,6 +46,16 @@ android {
 }
 
 dependencies {
+    // Project modules
+    implementation(project(":domain"))
+    implementation(project(":data"))
+    implementation(project(":core:common"))
+    implementation(project(":core:ui"))
+    implementation(project(":notification"))
+    implementation(project(":feature:tasks"))
+    implementation(project(":feature:addedittask"))
+    implementation(project(":feature:categories"))
+
     // Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -65,11 +75,6 @@ dependencies {
 
     // Navigation
     implementation(libs.androidx.navigation.compose)
-
-    // Room
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     // Hilt
     implementation(libs.hilt.android)
