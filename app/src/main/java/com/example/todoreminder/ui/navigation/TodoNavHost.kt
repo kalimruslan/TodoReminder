@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.todoreminder.ui.addedittask.AddEditTaskScreen
-import com.example.todoreminder.ui.categories.CategoriesScreen
-import com.example.todoreminder.ui.tasklist.TaskListScreen
+import com.example.todoreminder.feature.addedittask.AddEditTaskScreen
+import com.example.todoreminder.feature.categories.CategoriesScreen
+import com.example.todoreminder.feature.tasks.TaskListScreen
 
 @Composable
 fun TodoNavHost(navController: NavHostController) {

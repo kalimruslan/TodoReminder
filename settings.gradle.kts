@@ -22,3 +22,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "TodoReminder"
 include(":app")
+include(":domain")
+include(":data")
+include(":core:common")
+include(":core:ui")
+include(":notification")
+include(":feature:tasks")
+include(":feature:addedittask")
+include(":feature:categories")
